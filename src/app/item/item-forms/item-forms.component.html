@@ -1,0 +1,131 @@
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Work Orders</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Items</li>
+    </ol>
+  </nav>
+</div>  
+
+
+<div class="card shadow-lg border-0 rounded-3 p-4">
+  <div class="card-body">
+    <fieldset class="border rounded-3 p-2">
+    <legend class="float-none w-auto px-2 text-primary">
+        Create Items
+    </legend>
+  
+    <div class="card-body">
+        <form [formGroup]="itemForm" (ngSubmit)="onSubmit()" class="row g-3">
+         <!-- <form  class="row g-3"> -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Serial Number of Device <span style="color: red;">*</span></label>
+            <input type="text" class="form-control" placeholder="Enter Serial Number of Device" formControlName="SRNOT0">
+            <div *ngIf="itemForm.get('SRNOT0')?.touched && itemForm.get('SRNOT0')?.invalid">
+              <small *ngIf="itemForm.get('SRNOT0')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+              <label class="form-label fw-bold small">Accounting Asset Code</label>
+              <input type="text" class="form-control" placeholder="Enter Accounting Asset Code" formControlName="ASCDT0">
+           
+          </div>
+        
+        <div class="col-md-4">
+            <label class="form-label small">Purchase Order Number <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Enter Purchase Order Number" formControlName="PONOT0">
+              <div *ngIf="itemForm.get('PONOT0')?.touched && itemForm.get('PONOT0')?.invalid">
+              <small *ngIf="itemForm.get('PONOT0')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small">Purchase Order Line Num <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Enter Purchase Order Line Num" formControlName="POLNT0">
+              <div *ngIf="itemForm.get('POLNT0')?.touched && itemForm.get('POLNT0')?.invalid">
+              <small *ngIf="itemForm.get('POLNT0')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+ 
+           <div class="col-md-4">
+            <label class="form-label  small">Vendor Code <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Enter Vendor Code" formControlName="VNDCT0">
+              <div *ngIf="itemForm.get('VNDCT0')?.touched && itemForm.get('VNDCT0')?.invalid">
+              <small *ngIf="itemForm.get('VNDCT0')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Purchase Receive Date</label>
+              <input type="text" class="form-control" placeholder="Enter Purchase Receive Date" formControlName="PRVUT0">
+          </div>
+        
+           <div class="col-md-4">
+            <label class="form-label fw-bold small">PURCHASE INVOICE NO</label>
+              <input type="text" class="form-control" placeholder="Enter PURCHASE INVOICE NO" formControlName="PIVNT0">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">PURCHASE INVOICE DATE</label>
+              <input type="text" class="form-control" placeholder="Enter PURCHASE INVOICE DATE" formControlName="PIVUT0">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">WINGS Item Code <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Enter WINGS Item Code" formControlName="ITMCT0">
+              <div *ngIf="itemForm.get('ITMCT0')?.touched && itemForm.get('ITMCT0')?.invalid">
+              <small *ngIf="itemForm.get('ITMCT0')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">INVESTMENT NO</label>
+              <input type="text" class="form-control" placeholder="Enter INVESTMENT NO" formControlName="IVTNT0">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">COST CENTER</label>
+              <input type="text" class="form-control" placeholder="Enter COST CENTER" formControlName="COCNT0">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">GRN NUMBER</label>
+              <input type="text" class="form-control" placeholder="Enter GRN NUMBER" formControlName="GRNNT0">
+          </div>
+
+           <div class="col-md-4">
+            <label class="form-label fw-bold small">RECEIVER BASIC AMT</label>
+              <input type="text" class="form-control" placeholder="Enter RECEIVER BASIC AMT" formControlName="RBATT0">
+          </div>
+
+           <div class="col-md-4">
+            <label class="form-label fw-bold small">RECEIVER ASSES AMT</label>
+              <input type="text" class="form-control" placeholder="Enter RECEIVER ASSES AMT" formControlName="RAATT0">
+          </div>
+     
+          <div class="col-12 text-end">
+              <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="goBack()">
+                <i class="bi bi-check2-circle me-1"></i> Back
+              </button>&nbsp;
+              <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="submit">
+              🚀 Submit 
+              </button>
+          </div>
+        </form>
+    </div>
+  </fieldset>
+  </div>
+</div>

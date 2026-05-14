@@ -1,0 +1,115 @@
+<!-- Breadcrumb -->
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Stock Master</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Stock Master</li>
+    </ol>
+  </nav>
+</div>
+
+<nav aria-label="breadcrumb" class="mb-0">
+  <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded">
+  <ol class="breadcrumb bg-light p-1 rounded">
+   <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration-none text-primary">
+         <i class="bi bi-house-door-fill me-1"></i> Dashboard
+      </a>
+    </li>
+    <li class="breadcrumb-item">Stock Master</li>
+  </ol>
+  </div>
+</nav>
+
+<div class="card shadow-lg border-0 rounded-3">
+  
+  <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center p-0">
+   
+    <div class="card-body">
+   
+      <form class="row g-4" [formGroup]="filterForm">
+        
+          <div class="row g-3">
+            
+          <div class="col-md-8">
+            <button type="button" class="btn btn-success" (click)="createStocks()">
+              + Create Stocks
+            </button>
+          </div>
+          <div class="col-md-4">
+              <input type="text" class="form-control" placeholder="Search" formControlName="stockCode">
+          </div>
+
+          </div> 
+       
+      </form>
+    </div>
+    
+  </div>
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-striped table-bordered table-sm text-sm">
+        <thead class="table-dark text-light">
+          <tr>
+           
+            <th>DEPOT CODE </th>
+            <th>ITEM Serial Number</th>
+            <th>STOCK HISTORY CODE</th>
+            <th>Transaction Date</th>
+            <th>Employee Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of paginatedData; let i = index" class="border-bottom">
+          
+            <td><span class="text-danger">{{ order.DPTCRN }}</span></td>
+            <td class="text-black text-primary">{{ order.SRNORN }}</td>
+            <td>{{ order.SHSCRN }}</td>
+            <td>{{ order.TRDTRN }}</td>
+            <td>{{ order.EMPCRN }}</td>
+          </tr>
+            <!-- No Data Message -->
+        <tr *ngIf="paginatedData.length === 0">
+          <td colspan="5" class="text-center text-muted">
+            No records found
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+        <!-- Pagination OUTSIDE table -->
+  <div class="d-flex justify-content-center mt-3 pb-3">
+    
+    <button 
+      class="btn btn-sm btn-outline-secondary me-1"
+      [disabled]="currentPage === 1"
+      (click)="changePage(currentPage - 1)">
+      Prev
+    </button>
+
+    <button 
+      class="btn btn-sm"
+      [ngClass]="{
+        'btn-primary text-white': currentPage === i + 1,
+        'btn-outline-secondary': currentPage !== i + 1
+      }"
+      *ngFor="let page of [].constructor(totalPages()); let i = index"
+      (click)="changePage(i + 1)">
+      {{ i + 1 }}
+    </button>
+
+    <button 
+      class="btn btn-sm btn-outline-secondary ms-1"
+      [disabled]="currentPage === totalPages()"
+      (click)="changePage(currentPage + 1)">
+      Next
+    </button>
+
+  </div>
+  </div>
+</div>
+
+

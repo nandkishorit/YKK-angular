@@ -1,0 +1,189 @@
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-2">
+  <h4 class="mb-0 text-primary fw-bold">📑 Stocks</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Stocks</li>
+    </ol>
+  </nav>  
+</div>  
+
+
+<div class="card shadow-lg border-0 rounded-3 p-0">
+  <div class="card-body">
+    <fieldset class="border rounded-3 p-2">
+    <legend class="float-none w-auto px-2 text-primary">
+        Create Vendor
+    </legend>
+    
+    <div class="card-body">
+        <form [formGroup]="vendorForm" (ngSubmit)="onSubmit()" class="row g-3">
+           <div class="col-md-4">
+            <label class="form-label fw-bold small">VENDOR CODE <span style="color: red;">*</span></label>
+            
+            <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-123456"
+              formControlName="VNDC39">
+              <div *ngIf="vendorForm.get('VNDC39')?.touched && vendorForm.get('VNDC39')?.invalid">
+
+                <small *ngIf="vendorForm.get('VNDC39')?.errors?.['required']" style="color: red;">
+                  Input required 
+                </small>
+              </div>
+          </div>
+
+          <!-- Item Serial Number -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT NAME 1<span style="color: red;">*</span></label>
+            <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-YKK"
+              formControlName="FL1I39">
+              <div *ngIf="vendorForm.get('FL1I39')?.touched && vendorForm.get('FL1I39')?.invalid">
+
+                <small *ngIf="vendorForm.get('FL1I39')?.errors?.['required']" style="color: red;">
+                  Input required
+                </small>
+
+              </div>
+          </div>
+
+          <!-- Stock History Code -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT NAME 2</label>
+              <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-YKK"
+              formControlName="FL2I39">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT ADDRESS 1 <span style="color: red;">*</span></label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-Gurugram"
+              formControlName="CA1A39">
+
+              <div *ngIf="vendorForm.get('CA1A39')?.touched && vendorForm.get('CA1A39')?.invalid">
+                <small *ngIf="vendorForm.get('CA1A39')?.errors?.['required']" style="color: red;">
+                  Input required
+                </small>
+              </div>
+          </div>
+
+         
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT ADDRESS 2</label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-Gurugram"
+              formControlName="CA2A39">
+             
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT CITY</label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-NEW DELHI"
+              formControlName="CCIT39">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT ZIP CODE</label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-123456"
+              formControlName="CZPC39">
+          </div>
+
+           <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT TEL NO</label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-9999999999"
+              formControlName="CTLN39">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Email ID <span style="color: red;">*</span></label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-xyz@ykk.com"
+              formControlName="CEMA39">
+              <div *ngIf="email?.touched && email?.invalid" >
+
+                <small *ngIf="email?.errors?.['required']" style="color: red;">
+                  Input required
+                </small>
+
+                <small *ngIf="email?.errors?.['email']" style="color: red;">
+                  Enter valid email
+                </small>
+
+              </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT COUNTRY CODE <span style="color: red;">*</span></label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-IND"
+              formControlName="CCUC39">
+               <div *ngIf="vendorForm.get('CCUC39')?.touched && vendorForm.get('CCUC39')?.invalid" >
+                <small *ngIf="vendorForm.get('CCUC39')?.errors?.['required']" style="color: red;">
+                  Input required
+                </small>
+              </div>
+          </div>
+
+            <div class="col-md-4">
+            <label class="form-label fw-bold small">CLIENT REGION CODE <span style="color: red;">*</span></label>
+             <input 
+              type="text" 
+              class="form-control"
+              placeholder="Example-01"
+              formControlName="CRGC39">
+              <div *ngIf="vendorForm.get('CRGC39')?.touched && vendorForm.get('CRGC39')?.invalid">
+                <small *ngIf="vendorForm.get('CRGC39')?.errors?.['required']" style="color: red;">
+                  Input required
+                </small>
+              </div>
+          </div>
+
+
+          <!-- Buttons -->
+          <div class="col-12 text-end">
+            <button 
+              type="button"
+              class="btn btn-danger rounded-pill px-4 shadow-sm"
+              (click)="goBack()">
+              Back
+            </button>
+
+            &nbsp;
+
+            <button 
+              type="submit"
+              class="btn btn-primary rounded-pill px-4 shadow-sm">
+              🚀 Submit
+            </button>
+          </div>
+
+      </form>
+    </div>
+  </fieldset>
+  </div>
+</div>

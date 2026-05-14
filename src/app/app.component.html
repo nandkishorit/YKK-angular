@@ -1,0 +1,21 @@
+<div class="navbar-custom" *ngIf="showHeaderFooter" style="background-color: #f6f6f6;">
+  <app-header></app-header>
+</div>
+
+<div class="left-side-menu" *ngIf="showHeaderFooter" style="background:linear-gradient(90deg, #29629c 0%, #48657a 100%)">
+  <app-sidebar></app-sidebar>
+</div>
+
+<!-- 🔹 Page Content -->
+<div class="content-page">
+  <div class="content">
+   <router-outlet></router-outlet>
+  </div>
+</div>
+
+
+<!-- <div *ngIf="showHeaderFooter">
+  <app-footer></app-footer>
+</div> -->
+
+

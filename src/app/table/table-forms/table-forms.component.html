@@ -1,0 +1,69 @@
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Table Forms</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Tables</li>
+    </ol>
+  </nav>
+</div>  
+
+
+<div class="card shadow-lg border-0 rounded-3 p-4">
+  <div class="card-body">
+    <fieldset class="border rounded-3 p-2">
+    <legend class="float-none w-auto px-2 text-primary">
+        Create Tables
+    </legend>
+  
+    <div class="card-body">
+        <form [formGroup]="tableForm" (ngSubmit)="onSubmit()" class="row g-3">
+         <!-- <form  class="row g-3"> -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">DESCRIPTION GROUP CODE <span style="color: red;">*</span></label>
+            <input type="text" class="form-control" placeholder="Example-SHSC" formControlName="DGRC09">
+            <div class="text-danger" *ngIf="tableForm.get('DGRC09')?.touched && tableForm.get('DGRC09')?.invalid">
+              <small *ngIf="tableForm.get('DGRC09')?.errors?.['required']" style="color: red;">
+                Input required
+              </small>
+               <!-- <small *ngIf="tableForm.get('DGRC09')?.errors?.['maxlength']">
+                  Maximum 4 characters required
+                </small> -->
+            </div>
+            </div>
+          
+          <div class="col-md-4">
+              <label class="form-label fw-bold small">DESCRIPTION DETAIL CODE <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Example-01" formControlName="DDTC09">
+              <div class="text-danger" *ngIf="tableForm.get('DDTC09')?.touched && tableForm.get('DDTC09')?.invalid">
+                <small *ngIf="tableForm.get('DDTC09')?.errors?.['required']">
+                  Input required
+                </small>
+              </div>
+          </div>
+      
+
+          <div class="col-md-4">
+            <label class="form-label small">CODE NAME <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Example-FROM RETURNED GOODS" formControlName="CN1I09">
+              <div class="text-danger" *ngIf="tableForm.get('CN1I09')?.touched && tableForm.get('CN1I09')?.invalid">
+                <small *ngIf="tableForm.get('CN1I09')?.errors?.['required']">
+                  Input required
+                </small>
+              </div>
+            </div>
+ 
+          <div class="col-12 text-end">
+              <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="goBack()">
+                <i class="bi bi-check2-circle me-1"></i> Back
+              </button>&nbsp;
+              <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="submit" >
+              🚀 Submit 
+              </button>
+          </div>
+        </form>
+    </div>
+  </fieldset>
+  </div>
+</div>

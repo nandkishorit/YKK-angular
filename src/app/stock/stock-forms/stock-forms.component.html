@@ -1,0 +1,125 @@
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Stocks</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Stocks</li>
+    </ol>
+  </nav>
+</div>  
+
+
+<div class="card shadow-lg border-0 rounded-3 p-4">
+  <div class="card-body">
+    <fieldset class="border rounded-3 p-2">
+    <legend class="float-none w-auto px-2 text-primary">
+        Create Stocks
+    </legend>
+  
+    <div class="card-body">
+        <form [formGroup]="stockForm" (ngSubmit)="onSubmit()" class="row g-3">
+
+          <!-- Depot Code -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Depot Code <span style="color: red;">*</span></label>
+            <select class="form-select" formControlName="DPTCRN">
+              <option value="">-- Select Depot --</option>
+              <option *ngFor="let depot of depotCode" [value]="depot.DPTC03">
+                {{ depot.DPTC03 }}
+              </option>
+            </select>
+            <div *ngIf="stockForm.get('DPTCRN')?.touched && stockForm.get('DPTCRN')?.invalid">
+              <small *ngIf="stockForm.get('DPTCRN')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <!-- Item Serial Number -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Item Serial Number <span style="color: red;">*</span></label>
+            <select class="form-select" formControlName="SRNORN">
+              <option value="">-- Select Item --</option>
+              <option *ngFor="let item of itemData" [value]="item.SRNOT0">
+                {{ item.SRNOT0 }}
+              </option>
+            </select>
+             <div *ngIf="stockForm.get('SRNORN')?.touched && stockForm.get('SRNORN')?.invalid">
+              <small *ngIf="stockForm.get('SRNORN')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <!-- Stock History Code -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Stock History Code <span style="color: red;">*</span></label>
+            <select class="form-select" formControlName="SHSCRN">
+              <option value="">-- Select Code --</option>
+              <option 
+                *ngFor="let groupCode of tableCode" 
+                [value]="groupCode.DDTC09">
+                {{ groupCode.DGRC09 }} - {{ groupCode.DDTC09 }}
+              </option>
+            </select>
+             <div *ngIf="stockForm.get('SHSCRN')?.touched && stockForm.get('SHSCRN')?.invalid">
+              <small *ngIf="stockForm.get('SHSCRN')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <!-- Transaction Date -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Transaction Date <span style="color: red;">*</span></label>
+            <input 
+              type="text" 
+              class="form-control"
+              placeholder="Format(YYYYMMDD)-20260131"
+              formControlName="TRDTRN">
+              <div *ngIf="stockForm.get('TRDTRN')?.touched && stockForm.get('TRDTRN')?.invalid">
+              <small *ngIf="stockForm.get('TRDTRN')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <!-- Employee Code -->
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Employee Code <span style="color: red;">*</span></label>
+            <input 
+              type="text" 
+              class="form-control"
+              placeholder="Employee Code"
+              formControlName="EMPCRN">
+               <div *ngIf="stockForm.get('EMPCRN')?.touched && stockForm.get('EMPCRN')?.invalid">
+              <small *ngIf="stockForm.get('EMPCRN')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="col-12 text-end">
+            <button 
+              type="button"
+              class="btn btn-danger rounded-pill px-4 shadow-sm"
+              (click)="goBack()">
+              Back
+            </button>
+
+            &nbsp;
+
+            <button 
+              type="submit"
+              class="btn btn-primary rounded-pill px-4 shadow-sm">
+              🚀 Submit
+            </button>
+          </div>
+
+      </form>
+    </div>
+  </fieldset>
+  </div>
+</div>

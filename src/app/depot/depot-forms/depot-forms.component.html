@@ -1,0 +1,87 @@
+
+<div class="page-title-box d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0 text-primary fw-bold">📑 Depot Forms</h4>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Depot</li>
+    </ol>
+  </nav>
+</div>  
+
+
+<div class="card shadow-lg border-0 rounded-3 p-4">
+  <div class="card-body">
+    <fieldset class="border rounded-3 p-2">
+    <legend class="float-none w-auto px-2 text-primary">
+        Create Depots
+    </legend>
+  
+    <div class="card-body">
+      
+        <form [formGroup]="depotForm" (ngSubmit)="onSubmit()" class="row g-3">
+      
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">DESCRIPTION GROUP CODE <span style="color: red;">*</span></label>
+            <input type="text" class="form-control" placeholder="Description Group Code" formControlName="DPTC03">
+            <div *ngIf="depotForm.get('DPTC03')?.touched && depotForm.get('DPTC03')?.invalid">
+              <small *ngIf="depotForm.get('DPTC03')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+              <label class="form-label fw-bold small">DESCRIPTION DETAIL CODE <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Description Details Code" formControlName="DN1I03">
+              <div *ngIf="depotForm.get('DN1I03')?.touched && depotForm.get('DN1I03')?.invalid">
+              <small *ngIf="depotForm.get('DN1I03')?.errors?.['required']" style="color: red;">
+                Input required 
+              </small>
+            </div>
+          </div>
+      
+
+          <div class="col-md-4">
+            <label class="form-label small">Address1 <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Address1" formControlName="DA1A03">
+              <div *ngIf="depotForm.get('DA1A03')?.touched && depotForm.get('DA1A03')?.invalid">
+                <small *ngIf="depotForm.get('DA1A03')?.errors?.['required']" style="color: red;">
+                  Input required 
+                </small>
+              </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small">Address2 <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Address2" formControlName="DA3A03">
+              <div *ngIf="depotForm.get('DA3A03')?.touched && depotForm.get('DA3A03')?.invalid">
+                <small *ngIf="depotForm.get('DA3A03')?.errors?.['required']" style="color: red;">
+                  Input required 
+                </small>
+              </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small">Address3 <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" placeholder="Address3" formControlName="DA5A03">
+               <div *ngIf="depotForm.get('DA5A03')?.touched && depotForm.get('DA5A03')?.invalid">
+                <small *ngIf="depotForm.get('DA5A03')?.errors?.['required']" style="color: red;">
+                  Input required 
+                </small>
+              </div>
+          </div>
+ 
+          <div class="col-12 text-end">
+              <button class="btn btn-danger rounded-pill px-4 shadow-sm" (click)="goBack()">
+                <i class="bi bi-check2-circle me-1"></i> Back
+              </button>&nbsp;
+              <button class="btn btn-primary rounded-pill px-4 shadow-sm" type="submit">
+              🚀 Submit 
+              </button>
+          </div>
+        </form>
+    </div>
+  </fieldset>
+  </div>
+</div>
